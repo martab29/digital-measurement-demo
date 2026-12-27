@@ -120,14 +120,120 @@ function displayCheckout() {
 }
 
 
+
 // CHECKOUT FORM
 const checkoutForm = document.getElementById("checkout-form");
 
 if (checkoutForm) {
 
+  const shippingStep = document.getElementById("step-shipping");
+  const paymentStep = document.getElementById("step-payment");
+  const reviewStep = document.getElementById("step-review");
+  const progress = document.getElementById("checkout-progress");
+
+  let currentStep = 1;
+
+  // SHOW CHECKOUT STEP
+  function showStep(step) {
+
+    currentStep = step;
+
+    shippingStep.hidden = step !== 1;
+    paymentStep.hidden = step !== 2;
+    reviewStep.hidden = step !== 3;
+
+    const stepNames = ["Shipping", "Payment", "Review"];
+
+    progress.textContent =
+      `Step ${step} of 3 — ${stepNames[step - 1]}`;
+  }
+
+  // VALIDATE SHIPPING DETAILS
+  function validateShipping() {
+
+    const fields = shippingStep.querySelectorAll("input, select");
+
+    for (const field of fields) {
+      if (!field.reportValidity()) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  // SHIPPING → PAYMENT
+  document.getElementById("continue-to-payment")
+    .addEventListener("click", function() {
+
+      if (validateShipping()) {
+        showStep(2);
+      }
+
+    });
+
+  // PAYMENT → SHIPPING
+  document.getElementById("back-to-shipping")
+    .addEventListener("click", function() {
+
+      showStep(1);
+
+    });
+
+  // PAYMENT → REVIEW
+  document.getElementById("continue-to-review")
+    .addEventListener("click", function() {
+
+      const country = document.getElementById("country");
+      const shipping = document.getElementById("shipping-method");
+      const payment = document.getElementById("payment");
+
+      if (!payment.reportValidity()) {
+        return;
+      }
+
+      document.getElementById("review-country").textContent =
+        country.options[country.selectedIndex].text;
+
+      document.getElementById("review-shipping").textContent =
+        shipping.options[shipping.selectedIndex].text;
+
+      document.getElementById("review-payment").textContent =
+        payment.options[payment.selectedIndex].text;
+
+      showStep(3);
+
+    });
+
+  // REVIEW → PAYMENT
+  document.getElementById("back-to-payment")
+    .addEventListener("click", function() {
+
+      showStep(2);
+
+    });
+
+  // PREVENT EARLY FORM SUBMISSION
+  checkoutForm.addEventListener("keydown", function(event) {
+
+    if (
+      event.key === "Enter" &&
+      event.target.tagName === "INPUT" &&
+      currentStep !== 3
+    ) {
+      event.preventDefault();
+    }
+
+  });
+
+  // COMPLETE PURCHASE
   checkoutForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
+
+    if (currentStep !== 3 || cart.length === 0) {
+      return;
+    }
 
     const total = cart.reduce(function(sum, product) {
       return sum + product.price;
@@ -136,7 +242,10 @@ if (checkoutForm) {
     const order = {
       transactionId: "ORDER-" + Date.now(),
       items: cart,
-      total: total
+      total: total,
+      country: document.getElementById("country").value,
+      shippingTier: document.getElementById("shipping-method").value,
+      paymentType: document.getElementById("payment").value
     };
 
     // Save completed order.
@@ -150,8 +259,12 @@ if (checkoutForm) {
     window.location.href = "purchase.html";
 
   });
-}
 
+  if (cart.length === 0) {
+    progress.hidden = true;
+  }
+
+}
 
 // DISPLAY PURCHASE
 function displayPurchase() {
