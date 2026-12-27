@@ -24,3 +24,18 @@ window.productCatalog = {
     price: 129.00
   }
 };
+
+
+// Convert product metadata into GA4 item format
+function getProductItem(productId) {
+
+  const product = window.productCatalog[productId];
+
+  return {
+    item_id: product.id,
+    item_name: product.name,
+    item_category: product.category,
+    price: product.price
+  };
+
+}
