@@ -1,2 +1,26 @@
 // Initialize the global Data Layer
 window.dataLayer = window.dataLayer || [];
+
+// Product catalogue
+window.productCatalog = {
+  CHAIR001: {
+    id: "CHAIR001",
+    name: "Nordic Lounge Chair",
+    category: "Chairs",
+    price: 249.00
+  },
+
+  SOFA001: {
+    id: "SOFA001",
+    name: "Cloud Sofa",
+    category: "Sofas",
+    price: 899.00
+  },
+
+  TABLE001: {
+    id: "TABLE001",
+    name: "Oak Side Table",
+    category: "Tables",
+    price: 129.00
+  }
+};
