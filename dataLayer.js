@@ -39,3 +39,22 @@ function getProductItem(productId) {
   };
 
 }
+
+
+// Track product detail view
+function trackViewItem(productId) {
+
+  const item = getProductItem(productId);
+
+  window.dataLayer.push({ ecommerce: null });
+
+  window.dataLayer.push({
+    event: "view_item",
+    ecommerce: {
+      currency: "EUR",
+      value: item.price,
+      items: [item]
+    }
+  });
+
+}
