@@ -279,3 +279,20 @@ function trackRemoveFromCart(product) {
   });
 
 }
+
+// Track sample request events
+function trackSampleEvent(eventName, productId, variant) {
+
+  const product = window.productCatalog[productId];
+
+  window.dataLayer.push({ ecommerce: null });
+
+  window.dataLayer.push({
+    event: eventName,
+    product_id: product.id,
+    product_name: product.name,
+    product_category: product.category,
+    product_variant: variant
+  });
+
+}
