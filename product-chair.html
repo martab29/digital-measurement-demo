@@ -166,14 +166,24 @@
 
 
   // Submit the sample request.
-  sampleForm.addEventListener("submit", function(event) {
+ sampleForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    sampleFormContainer.style.display = "none";
-    sampleConfirmation.style.display = "block";
+  if (!sampleForm.reportValidity()) {
+    return;
+  }
 
-  });
+  sampleFormContainer.style.display = "none";
+  sampleConfirmation.style.display = "block";
+
+  trackSampleEvent(
+    "request_sample",
+    "CHAIR001",
+    sampleSelectedVariant.textContent
+  );
+
+});
 
 </script>
   
