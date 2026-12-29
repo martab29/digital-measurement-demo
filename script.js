@@ -329,3 +329,9 @@ if (document.getElementById("cart-items") && cart.length > 0) {
   trackViewCart(cart);
 
 }
+
+if (document.getElementById("checkout-items") && cart.length > 0) {
+
+  trackCheckoutEvent("begin_checkout", cart);
+
+}
