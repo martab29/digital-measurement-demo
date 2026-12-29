@@ -227,3 +227,32 @@ function getCartItems(products) {
   return items;
 
 }
+
+
+// Track cart view
+function trackViewCart(products) {
+
+  const items = getCartItems(products);
+
+  if (items.length === 0) {
+    return;
+  }
+
+  const value = items.reduce(function(total, item) {
+
+    return total + item.price * item.quantity;
+
+  }, 0);
+
+  window.dataLayer.push({ ecommerce: null });
+
+  window.dataLayer.push({
+    event: "view_cart",
+    ecommerce: {
+      currency: "EUR",
+      value: value,
+      items: items
+    }
+  });
+
+}
