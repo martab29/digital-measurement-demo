@@ -139,6 +139,8 @@
     addToCart(product);
 
   });
+
+  
 </script>
   <script>
 
@@ -152,13 +154,15 @@
   // Open the sample request form.
   sampleButton.addEventListener("click", function() {
 
-    const selectedColor = document.getElementById("color").value;
+  const selectedColor = document.getElementById("color").value;
 
-    sampleSelectedVariant.textContent = selectedColor;
+  sampleSelectedVariant.textContent = selectedColor;
 
-    sampleFormContainer.style.display = "block";
+  sampleFormContainer.style.display = "block";
 
-  });
+  trackSampleEvent("click_request_sample", "CHAIR001", selectedColor);
+
+});
 
 
   // Submit the sample request.
