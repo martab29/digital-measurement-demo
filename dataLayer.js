@@ -190,3 +190,40 @@ function trackAddToCart(product) {
   });
 
 }
+
+
+// Aggregate cart items by product ID and variant
+function getCartItems(products) {
+
+  const items = [];
+
+  products.forEach(function(product) {
+
+    const existingItem = items.find(function(item) {
+
+      return item.item_id === product.id &&
+             item.item_variant === product.variant;
+
+    });
+
+    if (existingItem) {
+
+      existingItem.quantity += 1;
+
+    } else {
+
+      const item = getProductItem(product.id);
+
+      item.price = product.price;
+      item.item_variant = product.variant;
+      item.quantity = 1;
+
+      items.push(item);
+
+    }
+
+  });
+
+  return items;
+
+}
