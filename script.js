@@ -330,6 +330,18 @@ function displayPurchase() {
   });
 
   purchaseTotal.textContent = order.total.toFixed(2);
+  const pendingPurchaseId = sessionStorage.getItem("pendingPurchaseId");
+
+if (pendingPurchaseId === order.transactionId) {
+
+  sessionStorage.removeItem("pendingPurchaseId");
+
+  trackCheckoutEvent("purchase", order.items, {
+    transaction_id: order.transactionId,
+    shipping_country: order.country
+  });
+
+}
 }
 
 
