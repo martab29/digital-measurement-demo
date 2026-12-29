@@ -116,10 +116,16 @@
     <p>Demo Store — Digital Measurement Project</p>
   </footer>
 
-  <script>
+<script>
   window.addEventListener("load", function() {
 
     trackVisibleItemList(
+      document.getElementById("featured-products"),
+      "featured_products",
+      "Featured Products"
+    );
+
+    setupSelectItemTracking(
       document.getElementById("featured-products"),
       "featured_products",
       "Featured Products"
