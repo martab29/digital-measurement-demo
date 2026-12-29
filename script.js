@@ -14,6 +14,9 @@ function addToCart(product) {
   cart.push(product);
   localStorage.setItem("cart", JSON.stringify(cart));
   updateCartCount();
+
+  trackAddToCart(product);
+
   alert("Product added to cart.");
 }
 
