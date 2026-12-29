@@ -296,3 +296,32 @@ function trackSampleEvent(eventName, productId, variant) {
   });
 
 }
+
+// Track checkout events
+function trackCheckoutEvent(eventName, products, extraParams = {}) {
+
+  const items = getCartItems(products);
+
+  if (items.length === 0) {
+    return;
+  }
+
+  const value = items.reduce(function(total, item) {
+
+    return total + item.price * item.quantity;
+
+  }, 0);
+
+  window.dataLayer.push({ ecommerce: null });
+
+  window.dataLayer.push({
+    event: eventName,
+    ecommerce: {
+      currency: "EUR",
+      value: value,
+      items: items,
+      ...extraParams
+    }
+  });
+
+}
