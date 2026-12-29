@@ -219,6 +219,10 @@ document.getElementById("continue-to-payment")
         payment.options[payment.selectedIndex].text;
 
       showStep(3);
+      
+      trackCheckoutEvent("add_payment_info", cart, {
+        payment_type: payment.value
+      });
 
     });
 
