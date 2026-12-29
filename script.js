@@ -315,3 +315,9 @@ displayCart();
 displayCheckout();
 displayPurchase();
 updateCartCount();
+
+if (document.getElementById("cart-items") && cart.length > 0) {
+
+  trackViewCart(cart);
+
+}
