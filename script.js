@@ -173,16 +173,22 @@ if (checkoutForm) {
     return true;
   }
 
-  // SHIPPING → PAYMENT
-  document.getElementById("continue-to-payment")
-    .addEventListener("click", function() {
+// SHIPPING → PAYMENT
+document.getElementById("continue-to-payment")
+  .addEventListener("click", function() {
 
-      if (validateShipping()) {
-        showStep(2);
-      }
+    if (validateShipping()) {
 
-    });
+      showStep(2);
 
+      trackCheckoutEvent("add_shipping_info", cart, {
+        shipping_tier: document.getElementById("shipping-method").value,
+        shipping_country: document.getElementById("country").value
+      });
+
+    }
+
+  });
   // PAYMENT → SHIPPING
   document.getElementById("back-to-shipping")
     .addEventListener("click", function() {
