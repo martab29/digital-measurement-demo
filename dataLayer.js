@@ -167,3 +167,26 @@ function setupSelectItemTracking(listElement, listId, listName) {
   });
 
 }
+
+
+// Track product added to cart
+function trackAddToCart(product) {
+
+  const item = getProductItem(product.id);
+
+  item.price = product.price;
+  item.item_variant = product.variant;
+  item.quantity = 1;
+
+  window.dataLayer.push({ ecommerce: null });
+
+  window.dataLayer.push({
+    event: "add_to_cart",
+    ecommerce: {
+      currency: "EUR",
+      value: item.price * item.quantity,
+      items: [item]
+    }
+  });
+
+}
