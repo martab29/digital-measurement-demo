@@ -167,12 +167,22 @@
 
   sampleForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    sampleFormContainer.style.display = "none";
-    sampleConfirmation.style.display = "block";
+  if (!sampleForm.reportValidity()) {
+    return;
+  }
 
-  });
+  sampleFormContainer.style.display = "none";
+  sampleConfirmation.style.display = "block";
+
+  trackSampleEvent(
+    "request_sample",
+    "SOFA001",
+    sampleSelectedVariant.textContent
+  );
+
+});
 
 </script>
   
