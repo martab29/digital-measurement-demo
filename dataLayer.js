@@ -92,3 +92,42 @@ function trackViewItemList(listElement, listId, listName) {
   });
 
 }
+
+
+// Track a product list based on section visibility
+function trackVisibleItemList(listElement, listId, listName) {
+
+  function checkVisibility() {
+
+    const rect = listElement.getBoundingClientRect();
+
+    const viewportHeight = document.documentElement.clientHeight;
+
+    const visibleHeight = Math.max(
+      0,
+      Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0)
+    );
+
+    const maxVisibleHeight = Math.min(
+      rect.height,
+      viewportHeight
+    );
+
+    if (maxVisibleHeight > 0 &&
+        visibleHeight / maxVisibleHeight >= 0.75) {
+
+      trackViewItemList(listElement, listId, listName);
+
+      window.removeEventListener("scroll", checkVisibility);
+      window.removeEventListener("resize", checkVisibility);
+
+    }
+
+  }
+
+  window.addEventListener("scroll", checkVisibility);
+  window.addEventListener("resize", checkVisibility);
+
+  checkVisibility();
+
+}
