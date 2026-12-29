@@ -131,3 +131,39 @@ function trackVisibleItemList(listElement, listId, listName) {
   checkVisibility();
 
 }
+
+// Track product selection from a list
+function setupSelectItemTracking(listElement, listId, listName) {
+
+  const cards = listElement.querySelectorAll("[data-product-id]");
+
+  cards.forEach(function(card, index) {
+
+    const link = card.querySelector("a.button");
+
+    if (!link) {
+      return;
+    }
+
+    link.addEventListener("click", function() {
+
+      const item = getProductItem(card.dataset.productId);
+
+      item.index = index;
+
+      window.dataLayer.push({ ecommerce: null });
+
+      window.dataLayer.push({
+        event: "select_item",
+        ecommerce: {
+          item_list_id: listId,
+          item_list_name: listName,
+          items: [item]
+        }
+      });
+
+    });
+
+  });
+
+}
