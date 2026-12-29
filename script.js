@@ -24,12 +24,20 @@ function addToCart(product) {
 // REMOVE PRODUCT FROM CART
 function removeFromCart(index) {
 
+  const removedProduct = cart[index];
+
+  if (!removedProduct) {
+    return;
+  }
+
   cart.splice(index, 1);
 
   localStorage.setItem("cart", JSON.stringify(cart));
   updateCartCount();
 
   displayCart();
+
+  trackRemoveFromCart(removedProduct);
 }
 
 
