@@ -261,7 +261,7 @@ document.getElementById("continue-to-payment")
     }, 0);
 
     const order = {
-      transactionId: "ORDER-" + Date.now(),
+      transactionId: "ORDER-" + crypto.randomUUID(),
       items: cart,
       total: total,
       country: document.getElementById("country").value,
@@ -276,9 +276,14 @@ document.getElementById("continue-to-payment")
     cart = [];
     localStorage.setItem("cart", JSON.stringify(cart));
 
-    // Open confirmation page.
-    window.location.href = "purchase.html";
+   // Mark new purchase for tracking.
+sessionStorage.setItem(
+  "pendingPurchaseId",
+  order.transactionId
+);
 
+// Open confirmation page.
+window.location.href = "purchase.html";
   });
 
   if (cart.length === 0) {
