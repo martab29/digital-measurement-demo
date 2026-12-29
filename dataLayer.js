@@ -58,3 +58,37 @@ function trackViewItem(productId) {
   });
 
 }
+
+
+
+// Track product list view
+function trackViewItemList(listElement, listId, listName) {
+
+  const cards = listElement.querySelectorAll("[data-product-id]");
+
+  const items = Array.from(cards).map(function(card, index) {
+
+    const item = getProductItem(card.dataset.productId);
+
+    item.index = index;
+
+    return item;
+
+  });
+
+  if (items.length === 0) {
+    return;
+  }
+
+  window.dataLayer.push({ ecommerce: null });
+
+  window.dataLayer.push({
+    event: "view_item_list",
+    ecommerce: {
+      item_list_id: listId,
+      item_list_name: listName,
+      items: items
+    }
+  });
+
+}
